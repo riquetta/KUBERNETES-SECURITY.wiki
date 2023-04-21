@@ -30,7 +30,7 @@ I did retrieve the current user details, the disks for all the devices and the c
 ![exploit-test](https://user-images.githubusercontent.com/37386067/233749733-6f7913e4-75b7-49a5-92f6-a85f74110444.png)
 
 
-Detect the Escalation issue:
+2.2 Detect the Escalation issue:
 
 Editing the deployment we can see the container name system-monitor and the escalation parameters below set to true:
 _ allowPrivilegeEscalation: True_
