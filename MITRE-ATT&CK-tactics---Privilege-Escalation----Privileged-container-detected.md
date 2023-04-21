@@ -2,7 +2,11 @@
 
 ## MITRE ATT&CK® tactics: Privilege Escalation.
 
-Security Alert Concern:
+![New-techniques-and-re-categorization-of-existing-techniques](https://user-images.githubusercontent.com/37386067/233750250-6303066c-670c-4609-a6d0-bb79fcb04919.png)
+Reference: https://www.microsoft.com/en-us/security/blog/2022/12/07/mitigate-threats-with-the-new-threat-matrix-for-kubernetes/
+
+
+**Security Alert Concern:**
 Kubernetes audit log analysis detected a new privileged container. A privileged container has access to the node's resources and breaks the isolation between containers. If compromised, an attacker can use the privileged container to gain access to the node.
 
 
