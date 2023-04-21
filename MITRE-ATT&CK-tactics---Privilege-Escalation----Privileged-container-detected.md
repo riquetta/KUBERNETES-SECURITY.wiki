@@ -21,7 +21,11 @@ Checking the workloads in the cluster to identify the deployment base don the De
 
 ![check](https://user-images.githubusercontent.com/37386067/233746208-b4bf90d3-45e6-4f1e-ba9f-f0293f6e681d.png)
 
+2.1 - Exploiting the Vulnerability:
+An Hacker with access to the Privileged container can perform downloads and execute anything using the container bash session.
 
+
+![exploit-test](https://user-images.githubusercontent.com/37386067/233749733-6f7913e4-75b7-49a5-92f6-a85f74110444.png)
 
 
 Detect the Escalation issue:
