@@ -1,0 +1,54 @@
+# ﻿Microsoft Defender for Cloud - Privileged container detected.
+
+## MITRE ATT&CK® tactics: Privilege Escalation.
+
+Security Alert Concern:
+Kubernetes audit log analysis detected a new privileged container. A privileged container has access to the node's resources and breaks the isolation between containers. If compromised, an attacker can use the privileged container to gain access to the node.
+
+
+### 1 - Detection:
+
+The Defender for Cloud Alert provides all the details to identify and fix the vulnerable workload. In the image we can find the Object name, Container name, Image name, and the name
+
+![mdc](https://user-images.githubusercontent.com/37386067/233746028-8b42a4db-eb07-46cf-bef1-c801eafadf3f.png)
+
+
+
+### 2 - Assessment:
+
+Checking the workloads in the cluster to identify the deployment base don the Defender for Cloud Object name(Deploy):
+
+
+![check](https://user-images.githubusercontent.com/37386067/233746208-b4bf90d3-45e6-4f1e-ba9f-f0293f6e681d.png)
+
+
+
+
+Detect the Escalation issue:
+
+Editing the deployment we can see the container name system-monitor and the escalation parameters below set to true:
+_ allowPrivilegeEscalation: True_
+ _privileged: True_
+
+![detection](https://user-images.githubusercontent.com/37386067/233746181-75710f92-5820-4d10-a4fb-f776634070dd.png)
+
+
+
+
+
+### 3 - Remediation:
+
+allowPrivilegeEscalation: 
+Controls whether a process can gain more privileges than its parent process. This bool directly controls whether the no_new_privs flag gets set on the container process. allowPrivilegeEscalation is always true when the container:
+is run as privileged, or
+has CAP_SYS_ADMIN 
+
+Fix the container setting the parameters to false and save it:
+ allowPrivilegeEscalation: false
+ privileged: false
+
+![remediated](https://user-images.githubusercontent.com/37386067/233746149-e2d7015f-9594-4559-b9ab-0901ffdab307.png)
+
+
+ 
+Reference: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
