@@ -24,6 +24,8 @@ Checking the workloads in the cluster to identify the deployment base don the De
 2.1 - Exploiting the Vulnerability:
 An Hacker with access to the Privileged container can perform downloads and execute anything using the container bash session.
 
+Performing a simple (not real) exploit test, I am able to download my tool and run it against to the environment.
+I did retrieve the current user details, the disks for all the devices and the content of the _cgroups_. 
 
 ![exploit-test](https://user-images.githubusercontent.com/37386067/233749733-6f7913e4-75b7-49a5-92f6-a85f74110444.png)
 
