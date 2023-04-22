@@ -6,26 +6,25 @@
 Reference: https://www.microsoft.com/en-us/security/blog/2022/12/07/mitigate-threats-with-the-new-threat-matrix-for-kubernetes/
 
 
-**Security Alert Concern:**
+**Security Alert Concern:** <br/>
 Kubernetes audit log analysis detected a new privileged container. A privileged container has access to the node's resources and breaks the isolation between containers. If compromised, an attacker can use the privileged container to gain access to the node.
 
 
 ### 1 - Detection:
 
-The Defender for Cloud Alert provides all the details to identify and fix the vulnerable workload. In the image we can find the Object name, Container name, Image name, and the name
+The Defender for Cloud Alert provides all the details to identify and fix the vulnerable workload. In the image below we can find the Object name, Container name, Image name, and the name
 
-![mdc](https://user-images.githubusercontent.com/37386067/233746028-8b42a4db-eb07-46cf-bef1-c801eafadf3f.png)
-
+![mdc](https://user-images.githubusercontent.com/37386067/233750653-619cd105-d3c6-40f1-8ee0-25315faa203a.png)
 
 
 ### 2 - Assessment:
 
-Checking the workloads in the cluster to identify the deployment base don the Defender for Cloud Object name(Deploy):
+Checking the workloads in the cluster to identify the deployment based on the Defender for Cloud Object name(Deploy):
 
+![check](https://user-images.githubusercontent.com/37386067/233750679-016f75d8-2eee-4898-a3d4-3bad99d45ec0.png)
 
-![check](https://user-images.githubusercontent.com/37386067/233746208-b4bf90d3-45e6-4f1e-ba9f-f0293f6e681d.png)
+2.1 - Exploiting the Vulnerability: <br/>
 
-2.1 - Exploiting the Vulnerability:
 An Hacker with access to the Privileged container can perform downloads and execute anything using the container bash session.
 
 Performing a simple (not real) exploit test, I am able to download my tool and run it against to the environment.
