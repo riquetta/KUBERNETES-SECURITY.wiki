@@ -23,7 +23,7 @@ Checking the workloads in the cluster to identify the deployment based on the De
 
 ![check](https://user-images.githubusercontent.com/37386067/233750679-016f75d8-2eee-4898-a3d4-3bad99d45ec0.png)
 
-2.1 - Exploiting the Vulnerability: <br/>
+**2.1 - Exploiting the Vulnerability: <br/>**
 
 An Hacker with access to the Privileged container can perform downloads and execute anything using the container bash session.
 
@@ -33,9 +33,10 @@ I did retrieve the current user details, the disks for all the devices and the c
 ![exploit-test](https://user-images.githubusercontent.com/37386067/233749733-6f7913e4-75b7-49a5-92f6-a85f74110444.png)
 
 
-2.2 Detect the Escalation issue:
+**2.2 Detect the Escalation issue:**
 
 Editing the deployment we can see the container name system-monitor and the escalation parameters below set to true:
+<br/>
 _ allowPrivilegeEscalation: True_
  _privileged: True_
 
