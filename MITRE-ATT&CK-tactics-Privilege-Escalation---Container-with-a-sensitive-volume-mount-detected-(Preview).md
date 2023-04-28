@@ -7,23 +7,25 @@
 Reference: https://www.microsoft.com/en-us/security/blog/2022/12/07/mitigate-threats-with-the-new-threat-matrix-for-kubernetes/
 
 
-Security Alert Concern:
+_Security Alert Concern:_
 Kubernetes audit log analysis detected a new container with a sensitive volume mount. The volume that was detected is a hostPath type which mounts a sensitive file or folder from the node to the container. If the container gets compromised, the attacker can use this mount for gaining access to the node.
 
 
-### 1 - Detection:
+### 1 - MDfC Detection:
 The Defender for Cloud Alert provides all the details to identify and fix the vulnerable workload. In the image below we can find the Object name, Container name, sensitive mount path and the name:
 
 ![image](https://user-images.githubusercontent.com/37386067/235258228-ff48a73d-9b2f-40e8-8d95-30c7dc7904a0.png)
 
 
 2 - Assessment:
+
 Checking the workloads in the cluster to identify the deployment based on the Defender for Cloud Object name(Deploy):
 
 ![image](https://user-images.githubusercontent.com/37386067/235258435-cd474551-a670-4abf-93b7-7ef9a7c89de1.png)
 
 
 2.1 - Detecting the sensitive mount path:
+
 Editing the deployment we can see the sensitive mount path as per the MDfC alert '/' and the mount name _host-filesystem_:
 
 ![image](https://user-images.githubusercontent.com/37386067/235259216-2aa26574-3016-43e5-b9f3-3e6a43866763.png)
